@@ -41,11 +41,6 @@ public class FilmMapperImpl implements FilmMapper {
     }
 
     @Override
-    public Film toEntity(FilmUpdateRequest request, int id) {
-        return null;
-    }
-
-    @Override
     public void updateEntity(FilmUpdateRequest request, Film film) {
         if (request.description() != null && !request.description().isEmpty())
             film.setDescription(request.description());
