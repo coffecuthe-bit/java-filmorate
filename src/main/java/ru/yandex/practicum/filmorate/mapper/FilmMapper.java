@@ -9,14 +9,11 @@ import java.util.List;
 
 public interface FilmMapper {
 
-
     FilmResponse toResponse(Film film);
 
     List<FilmResponse> toResponses(List<Film> allFilms);
 
     Film toEntity(FilmCreateRequest request);
-
-    Film toEntity(FilmUpdateRequest request, int id);
 
     void updateEntity(FilmUpdateRequest request, Film film);
 }
