@@ -8,6 +8,8 @@ import ru.yandex.practicum.filmorate.model.Film;
 
 import java.util.List;
 
+import static ru.yandex.practicum.filmorate.validation.ReleaseDateValidator.CINEMA_BIRTHDAY;
+
 @Component
 public class FilmMapperImpl implements FilmMapper {
     @Override
@@ -45,6 +47,13 @@ public class FilmMapperImpl implements FilmMapper {
 
     @Override
     public void updateEntity(FilmUpdateRequest request, Film film) {
-
+        if (request.description() != null && !request.description().isEmpty())
+            film.setDescription(request.description());
+        if (request.name() != null && !request.name().isEmpty())
+            film.setName(request.name());
+        if (request.duration() != null)
+            film.setDuration(request.duration());
+        if (request.releaseDate() != null && request.releaseDate().isBefore(CINEMA_BIRTHDAY))
+            film.setReleaseDate(request.releaseDate());
     }
 }
