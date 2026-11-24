@@ -2,6 +2,7 @@ package ru.yandex.practicum.filmorate.service;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import ru.yandex.practicum.filmorate.dto.CustomResponse;
 import ru.yandex.practicum.filmorate.dto.UserCreateRequest;
@@ -19,7 +20,6 @@ import java.util.List;
 @Service
 @RequiredArgsConstructor
 public class UserServiceImpl implements UserService {
-
 
     private final List<User> users = new ArrayList<>();
 
@@ -41,7 +41,7 @@ public class UserServiceImpl implements UserService {
         log.debug("Create new user {}", createdUser);
         users.add(createdUser);
         return CustomResponse.builder()
-                .message(String.format("Created user  with '%s'", createdUser.getLogin()))
+                .message(HttpStatus.OK.name())
                 .code(200)
                 .build();
     }
@@ -51,7 +51,7 @@ public class UserServiceImpl implements UserService {
         User updatedUser = getOneUser(request.id());
         userMapper.updateUser(request, updatedUser);
         return CustomResponse.builder()
-                .message(String.format("User with id '%s' updated", updatedUser.getId()))
+                .message(HttpStatus.OK.name())
                 .code(200)
                 .build();
     }
