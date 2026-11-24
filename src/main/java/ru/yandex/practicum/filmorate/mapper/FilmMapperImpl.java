@@ -6,6 +6,7 @@ import ru.yandex.practicum.filmorate.dto.FilmResponse;
 import ru.yandex.practicum.filmorate.dto.FilmUpdateRequest;
 import ru.yandex.practicum.filmorate.model.Film;
 
+import java.time.LocalDate;
 import java.util.List;
 
 import static ru.yandex.practicum.filmorate.validation.ReleaseDateValidator.CINEMA_BIRTHDAY;
@@ -32,10 +33,14 @@ public class FilmMapperImpl implements FilmMapper {
 
     @Override
     public Film toEntity(FilmCreateRequest request) {
+        LocalDate localDateTime = null;
+        if (request.releaseDate() != null) {
+            localDateTime = LocalDate.parse(request.releaseDate());
+        }
         return Film.builder()
                 .name(request.name())
                 .description(request.description())
-                .releaseDate(request.releaseDate())
+                .releaseDate(localDateTime)
                 .duration(request.duration())
                 .build();
     }
