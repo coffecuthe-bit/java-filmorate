@@ -11,5 +11,5 @@ public class CustomResponse {
 
     private String message;
 
-    private int code;
+    private int code = 200;
 }
