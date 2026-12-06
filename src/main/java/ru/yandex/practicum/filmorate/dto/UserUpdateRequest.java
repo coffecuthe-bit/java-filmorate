@@ -14,7 +14,7 @@ public record UserUpdateRequest(
         @NotNull(message = "{NOT_NULL}")
         Long id,
 
-        @Pattern(regexp = " [\\w.+-]+@[\\w-]+\\.[\\w.-]+", message = "EMAIL_PATTERN")
+        @Pattern(regexp = "^[\\w.+-]+@[\\w-]+\\.[\\w.-]+$", message = "EMAIL_PATTERN")
         String email,
 
         @NotNull(message = "{NOT_NULL}")

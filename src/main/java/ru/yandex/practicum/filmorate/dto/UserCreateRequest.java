@@ -14,7 +14,7 @@ public record UserCreateRequest(
         @NotNull(message = "{NOT_NULL}")
         @NotEmpty(message = "{NOT_EMPTY}")
         @NotBlank(message = "{NOT_BLANK}")
-        @Pattern(regexp = " [\\w.+-]+@[\\w-]+\\.[\\w.-]+", message = "EMAIL_PATTERN")
+        @Pattern(regexp = "^[\\w.+-]+@[\\w-]+\\.[\\w.-]+$", message = "EMAIL_PATTERN")
         String email,
 
         @NotNull(message = "{NOT_NULL}")
