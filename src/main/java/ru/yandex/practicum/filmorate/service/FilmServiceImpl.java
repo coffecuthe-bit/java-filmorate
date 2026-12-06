@@ -50,8 +50,8 @@ public class FilmServiceImpl implements FilmService {
     }
 
     private Film getOneFilm(int id) {
-        return allFilms.stream().
-                filter(a -> a.getId() == id)
+        return allFilms.stream()
+                .filter(a -> a.getId() == id)
                 .findFirst()
                 .orElseThrow(NotFoundEntityException::new);
     }
@@ -60,9 +60,5 @@ public class FilmServiceImpl implements FilmService {
     public List<FilmResponse> getAll() {
         log.debug("current film size {}", allFilms.size());
         return filmMapper.toResponses(allFilms);
-    }
-
-    public List<Film> getEntities() {
-        return allFilms;
     }
 }
