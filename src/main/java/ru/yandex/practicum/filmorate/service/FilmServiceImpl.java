@@ -60,4 +60,8 @@ public class FilmServiceImpl implements FilmService {
         log.debug("current film size {}", allFilms.size());
         return filmMapper.toResponses(allFilms);
     }
+
+    public List<Film> getEntities() {
+        return allFilms;
+    }
 }
