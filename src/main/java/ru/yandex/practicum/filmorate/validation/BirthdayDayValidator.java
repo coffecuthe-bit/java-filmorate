@@ -4,28 +4,14 @@ import jakarta.validation.ConstraintValidator;
 import jakarta.validation.ConstraintValidatorContext;
 
 import java.time.LocalDate;
-import java.time.format.DateTimeParseException;
 
-public class BirthdayDayValidator extends DateValidator implements ConstraintValidator<BirthdayDate, String> {
+public class BirthdayDayValidator implements ConstraintValidator<BirthdayDate, LocalDate> {
 
     @Override
-    public boolean isValid(String value, ConstraintValidatorContext context) {
-        if (value == null || value.isBlank()) {
+    public boolean isValid(LocalDate value, ConstraintValidatorContext context) {
+        if (value == null) {
             return true;
         }
-        if (!patternFits(value, context)) {
-            return false;
-        }
-
-        LocalDate date;
-        try {
-            date = LocalDate.parse(value);
-        } catch (DateTimeParseException e) {
-            context.disableDefaultConstraintViolation();
-            context.buildConstraintViolationWithTemplate("{VALID_DATE}")
-                    .addConstraintViolation();
-            return false;
-        }
-        return !date.isAfter(LocalDate.now());
+        return !value.isAfter(LocalDate.now());
     }
 }
