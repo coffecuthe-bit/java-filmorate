@@ -37,7 +37,7 @@ public class FilmTests {
     public void addValidFilm() throws Exception {
         given(filmService.add(any())).willReturn(new CustomResponse("Фильм добавлен", 200));
 
-        mockMvc.perform(post("/film")
+        mockMvc.perform(post("/films")
                         .content(filmJson("Криминальное чтиво", "История нескольких преступников",
                                 "1994-05-21", 154))
                         .contentType(MediaType.APPLICATION_JSON))
@@ -47,7 +47,7 @@ public class FilmTests {
     @Test
     @DisplayName("POST /film с пустым телом возвращает 400")
     public void addEmptyBody() throws Exception {
-        mockMvc.perform(post("/film")
+        mockMvc.perform(post("/films")
                         .content("")
                         .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isBadRequest());
@@ -56,7 +56,7 @@ public class FilmTests {
     @Test
     @DisplayName("POST /film без полей возвращает 400 с ошибками по name и duration")
     public void addNullFields() throws Exception {
-        mockMvc.perform(post("/film")
+        mockMvc.perform(post("/films")
                         .content("{}")
                         .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isBadRequest())
@@ -67,7 +67,7 @@ public class FilmTests {
     @Test
     @DisplayName("POST /film с пустым названием возвращает 400")
     public void addBlankName() throws Exception {
-        mockMvc.perform(post("/film")
+        mockMvc.perform(post("/films")
                         .content(filmJson("", null, "1994-05-21", 154))
                         .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isBadRequest())
@@ -77,7 +77,7 @@ public class FilmTests {
     @Test
     @DisplayName("Описание ровно 200 символов проходит валидацию")
     public void addDescriptionExactly200Chars() throws Exception {
-        mockMvc.perform(post("/film")
+        mockMvc.perform(post("/films")
                         .content(filmJson("Фильм", "а".repeat(200), "1994-05-21", 154))
                         .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk());
@@ -86,7 +86,7 @@ public class FilmTests {
     @Test
     @DisplayName("Описание длиннее 200 символов отклоняется")
     public void addDescription201Chars() throws Exception {
-        mockMvc.perform(post("/film")
+        mockMvc.perform(post("/films")
                         .content(filmJson("Фильм", "а".repeat(201), "1994-05-21", 154))
                         .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isBadRequest())
@@ -96,7 +96,7 @@ public class FilmTests {
     @Test
     @DisplayName("Дата релиза 28.12.1895 (день рождения кино) проходит валидацию")
     public void addReleaseDateExactlyCinemaBirthday() throws Exception {
-        mockMvc.perform(post("/film")
+        mockMvc.perform(post("/films")
                         .content(filmJson("Прибытие поезда", null, "1895-12-28", 1))
                         .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk());
@@ -105,7 +105,7 @@ public class FilmTests {
     @Test
     @DisplayName("Дата релиза 27.12.1895 отклоняется")
     public void addReleaseDateBeforeCinemaBirthday() throws Exception {
-        mockMvc.perform(post("/film")
+        mockMvc.perform(post("/films")
                         .content(filmJson("Прибытие поезда", null, "1895-12-27", 1))
                         .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isBadRequest())
@@ -115,7 +115,7 @@ public class FilmTests {
     @Test
     @DisplayName("Нулевая продолжительность отклоняется")
     public void addZeroDuration() throws Exception {
-        mockMvc.perform(post("/film")
+        mockMvc.perform(post("/films")
                         .content(filmJson("Фильм", null, "1994-05-21", 0))
                         .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isBadRequest())
@@ -125,7 +125,7 @@ public class FilmTests {
     @Test
     @DisplayName("Отрицательная продолжительность отклоняется")
     public void addNegativeDuration() throws Exception {
-        mockMvc.perform(post("/film")
+        mockMvc.perform(post("/films")
                         .content(filmJson("Фильм", null, "1994-05-21", -100))
                         .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isBadRequest())
@@ -135,7 +135,7 @@ public class FilmTests {
     @Test
     @DisplayName("Некорректный формат даты релиза возвращает 400")
     public void addMalformedReleaseDate() throws Exception {
-        mockMvc.perform(post("/film")
+        mockMvc.perform(post("/films")
                         .content(filmJson("Фильм", null, "21.05.1994", 154))
                         .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isBadRequest());
@@ -146,7 +146,7 @@ public class FilmTests {
     public void updateValidFilm() throws Exception {
         given(filmService.update(any())).willReturn(new CustomResponse("Фильм обновлён", 200));
 
-        mockMvc.perform(put("/film")
+        mockMvc.perform(put("/films")
                         .content(filmJson("Криминальное чтиво (обновлено)", null, "1994-05-21", 154)
                                 .replaceFirst("\\{", "{\"id\":1,"))
                         .contentType(MediaType.APPLICATION_JSON))
@@ -156,7 +156,7 @@ public class FilmTests {
     @Test
     @DisplayName("PUT /film без id возвращает 400")
     public void updateWithoutId() throws Exception {
-        mockMvc.perform(put("/film")
+        mockMvc.perform(put("/films")
                         .content(filmJson("Без id", null, null, null))
                         .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isBadRequest())
@@ -166,7 +166,7 @@ public class FilmTests {
     @Test
     @DisplayName("PUT /film с невалидными полями возвращает 400")
     public void updateInvalidFilm() throws Exception {
-        mockMvc.perform(put("/film")
+        mockMvc.perform(put("/films")
                         .content(filmJson("", null, "1895-12-27", 0)
                                 .replaceFirst("\\{", "{\"id\":1,"))
                         .contentType(MediaType.APPLICATION_JSON))
@@ -176,7 +176,7 @@ public class FilmTests {
     @Test
     @DisplayName("GET /film возвращает 200")
     public void getAll() throws Exception {
-        mockMvc.perform(get("/film"))
+        mockMvc.perform(get("/films"))
                 .andExpect(status().isOk());
     }
 

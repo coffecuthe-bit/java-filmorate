@@ -13,7 +13,7 @@ import ru.yandex.practicum.filmorate.service.FilmService;
 import java.util.List;
 
 @RestController
-@RequestMapping("film")
+@RequestMapping("/films")
 @AllArgsConstructor
 
 public class FilmController {

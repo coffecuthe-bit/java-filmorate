@@ -42,7 +42,7 @@ public class UserTests {
     public void createValidUser() throws Exception {
         given(userService.create(any())).willReturn(new CustomResponse("Пользователь создан", 200));
 
-        mockMvc.perform(post("/user")
+        mockMvc.perform(post("/users")
                         .content(userJson("user@example.com", "vincent", "Винсент Вега", "1960-01-01", null))
                         .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk());
@@ -53,7 +53,7 @@ public class UserTests {
     public void createUserWithoutName() throws Exception {
         given(userService.create(any())).willReturn(new CustomResponse("Пользователь создан", 200));
 
-        mockMvc.perform(post("/user")
+        mockMvc.perform(post("/users")
                         .content(userJson("user@example.com", "vincent", null, "1960-01-01", null))
                         .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk());
@@ -62,7 +62,7 @@ public class UserTests {
     @Test
     @DisplayName("POST /user с пустым телом возвращает 400")
     public void createEmptyBody() throws Exception {
-        mockMvc.perform(post("/user")
+        mockMvc.perform(post("/users")
                         .content("")
                         .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isBadRequest());
@@ -71,7 +71,7 @@ public class UserTests {
     @Test
     @DisplayName("POST /user без полей возвращает 400 с ошибками по email и login")
     public void createNullFields() throws Exception {
-        mockMvc.perform(post("/user")
+        mockMvc.perform(post("/users")
                         .content("{}")
                         .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isBadRequest())
@@ -82,7 +82,7 @@ public class UserTests {
     @Test
     @DisplayName("Email без символа @ отклоняется")
     public void createEmailWithoutAt() throws Exception {
-        mockMvc.perform(post("/user")
+        mockMvc.perform(post("/users")
                         .content(userJson("это-неправильный-эмейл", "vincent", null, "1960-01-01", null))
                         .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isBadRequest())
@@ -92,7 +92,7 @@ public class UserTests {
     @Test
     @DisplayName("Пустой email отклоняется")
     public void createBlankEmail() throws Exception {
-        mockMvc.perform(post("/user")
+        mockMvc.perform(post("/users")
                         .content(userJson("", "vincent", null, "1960-01-01", null))
                         .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isBadRequest())
@@ -102,7 +102,7 @@ public class UserTests {
     @Test
     @DisplayName("Логин с пробелами отклоняется")
     public void createLoginWithSpaces() throws Exception {
-        mockMvc.perform(post("/user")
+        mockMvc.perform(post("/users")
                         .content(userJson("user@example.com", "vincent vega", null, "1960-01-01", null))
                         .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isBadRequest())
@@ -112,7 +112,7 @@ public class UserTests {
     @Test
     @DisplayName("Пустой логин отклоняется")
     public void createBlankLogin() throws Exception {
-        mockMvc.perform(post("/user")
+        mockMvc.perform(post("/users")
                         .content(userJson("user@example.com", "", null, "1960-01-01", null))
                         .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isBadRequest())
@@ -124,7 +124,7 @@ public class UserTests {
     public void createBirthdayInFuture() throws Exception {
         String futureBirthday = LocalDate.now().plusDays(1).format(DATE_FORMAT);
 
-        mockMvc.perform(post("/user")
+        mockMvc.perform(post("/users")
                         .content(userJson("user@example.com", "vincent", null, futureBirthday, null))
                         .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isBadRequest())
@@ -137,7 +137,7 @@ public class UserTests {
         given(userService.create(any())).willReturn(new CustomResponse("Пользователь создан", 200));
         String today = LocalDate.now().format(DATE_FORMAT);
 
-        mockMvc.perform(post("/user")
+        mockMvc.perform(post("/users")
                         .content(userJson("user@example.com", "vincent", null, today, null))
                         .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk());
@@ -146,7 +146,7 @@ public class UserTests {
     @Test
     @DisplayName("Некорректный формат даты рождения возвращает 400")
     public void createMalformedBirthday() throws Exception {
-        mockMvc.perform(post("/user")
+        mockMvc.perform(post("/users")
                         .content(userJson("user@example.com", "vincent", null, "01.01.1960", null))
                         .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isBadRequest());
@@ -157,7 +157,7 @@ public class UserTests {
     public void updateValidUser() throws Exception {
         given(userService.update(any())).willReturn(new CustomResponse("Пользователь обновлён", 200));
 
-        mockMvc.perform(put("/user")
+        mockMvc.perform(put("/users")
                         .content(userJson("new@example.com", "jules", "Джулс Уиннфилд", "1962-01-01", 1L))
                         .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk());
@@ -166,7 +166,7 @@ public class UserTests {
     @Test
     @DisplayName("PUT /user без id возвращает 400")
     public void updateWithoutId() throws Exception {
-        mockMvc.perform(put("/user")
+        mockMvc.perform(put("/users")
                         .content(userJson("new@example.com", "jules", null, null, null))
                         .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isBadRequest())
@@ -176,7 +176,7 @@ public class UserTests {
     @Test
     @DisplayName("PUT /user с невалидным email возвращает 400")
     public void updateInvalidEmail() throws Exception {
-        mockMvc.perform(put("/user")
+        mockMvc.perform(put("/users")
                         .content(userJson("нет-собаки", "jules", null, "1962-01-01", 1L))
                         .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isBadRequest())
@@ -186,7 +186,7 @@ public class UserTests {
     @Test
     @DisplayName("GET /user возвращает 200")
     public void getAllUser() throws Exception {
-        mockMvc.perform(get("/user"))
+        mockMvc.perform(get("/users"))
                 .andExpect(status().isOk());
     }
 
