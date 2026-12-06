@@ -30,7 +30,7 @@ public class ExceptionController {
 
         for (FieldError fieldError : ex.getBindingResult().getFieldErrors()) {
             MalformedErrorResponse error = MalformedErrorResponse.builder()
-                    .code(toCode(fieldError.getCode()))         
+                    .code(toCode(fieldError.getCode()))
                     .message(fieldError.getDefaultMessage())
                     .build();
 

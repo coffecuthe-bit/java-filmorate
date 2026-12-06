@@ -63,6 +63,4 @@ public class UserServiceImpl implements UserService {
                 .findFirst()
                 .orElseThrow(() -> new FilmRotateException(ErrorCode.NOT_FOUND_ID, id));
     }
-
-
 }
