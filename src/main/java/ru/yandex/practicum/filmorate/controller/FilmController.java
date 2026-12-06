@@ -4,7 +4,6 @@ import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import ru.yandex.practicum.filmorate.dto.CustomResponse;
 import ru.yandex.practicum.filmorate.dto.FilmCreateRequest;
 import ru.yandex.practicum.filmorate.dto.FilmResponse;
 import ru.yandex.practicum.filmorate.dto.FilmUpdateRequest;
@@ -22,12 +21,12 @@ public class FilmController {
 
 
     @PostMapping()
-    private ResponseEntity<CustomResponse> add(@RequestBody @Valid FilmCreateRequest request) {
+    private ResponseEntity<FilmResponse> add(@RequestBody @Valid FilmCreateRequest request) {
         return ResponseEntity.ok(filmService.add(request));
     }
 
     @PutMapping()
-    private ResponseEntity<CustomResponse> update(@RequestBody @Valid FilmUpdateRequest request) {
+    private ResponseEntity<FilmResponse> update(@RequestBody @Valid FilmUpdateRequest request) {
         return ResponseEntity.ok(filmService.update(request));
     }
 

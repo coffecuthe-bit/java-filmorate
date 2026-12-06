@@ -2,9 +2,7 @@ package ru.yandex.practicum.filmorate.service;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import ru.yandex.practicum.filmorate.dto.CustomResponse;
 import ru.yandex.practicum.filmorate.dto.FilmCreateRequest;
 import ru.yandex.practicum.filmorate.dto.FilmResponse;
 import ru.yandex.practicum.filmorate.dto.FilmUpdateRequest;
@@ -28,25 +26,21 @@ public class FilmServiceImpl implements FilmService {
 
 
     @Override
-    public CustomResponse add(FilmCreateRequest request) {
+    public FilmResponse add(FilmCreateRequest request) {
         Film addedFilm = filmMapper.toEntity(request);
         GENERATED_ID += 1;
         addedFilm.setId(GENERATED_ID);
         allFilms.add(addedFilm);
         log.info("Added new film \n: {}", addedFilm);
-        return CustomResponse.builder()
-                .message(HttpStatus.OK.name())
-                .build();
+        return filmMapper.toResponse(addedFilm);
     }
 
     @Override
-    public CustomResponse update(FilmUpdateRequest request) {
+    public FilmResponse update(FilmUpdateRequest request) {
         Film film = getOneFilm(request.id());
         filmMapper.updateEntity(request, film);
         log.info("Updated film: {}", film);
-        return CustomResponse.builder()
-                .message(HttpStatus.OK.name())
-                .build();
+        return filmMapper.toResponse(film);
     }
 
     private Film getOneFilm(int id) {

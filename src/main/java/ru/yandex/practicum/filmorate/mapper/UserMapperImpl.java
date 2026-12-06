@@ -11,7 +11,8 @@ import java.util.List;
 public class UserMapperImpl implements UserMapper {
 
 
-    private UserResponse toResponse(User user) {
+    @Override
+    public UserResponse toResponse(User user) {
         return UserResponse.builder()
                 .id(user.getId())
                 .email(user.getEmail())
@@ -28,11 +29,14 @@ public class UserMapperImpl implements UserMapper {
 
     @Override
     public User toUser(UserCreateRequest request) {
+        String name = (request.name() == null || request.name().isBlank())
+                ? request.login()
+                : request.name();
         return User.builder()
                 .email(request.email())
                 .login(request.login())
                 .birthday(request.birthday())
-                .name(request.name())
+                .name(name)
                 .build();
     }
 

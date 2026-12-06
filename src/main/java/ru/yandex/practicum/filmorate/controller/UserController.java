@@ -4,7 +4,6 @@ import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import ru.yandex.practicum.filmorate.dto.CustomResponse;
 import ru.yandex.practicum.filmorate.dto.UserCreateRequest;
 import ru.yandex.practicum.filmorate.dto.UserResponse;
 import ru.yandex.practicum.filmorate.dto.UserUpdateRequest;
@@ -25,12 +24,12 @@ public class UserController {
     }
 
     @PostMapping()
-    public ResponseEntity<CustomResponse> create(@RequestBody @Valid UserCreateRequest request) {
+    public ResponseEntity<UserResponse> create(@RequestBody @Valid UserCreateRequest request) {
         return ResponseEntity.ok(userService.create(request));
     }
 
     @PutMapping()
-    public ResponseEntity<CustomResponse> update(@RequestBody @Valid UserUpdateRequest request) {
+    public ResponseEntity<UserResponse> update(@RequestBody @Valid UserUpdateRequest request) {
         return ResponseEntity.ok(userService.update(request));
     }
 

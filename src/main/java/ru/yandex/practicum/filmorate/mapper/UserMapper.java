@@ -9,6 +9,8 @@ import java.util.List;
 
 public interface UserMapper {
 
+    UserResponse toResponse(User user);
+
     List<UserResponse> toResponses(List<User> users);
 
     User toUser(UserCreateRequest request);
