@@ -58,8 +58,8 @@ public class UserServiceImpl implements UserService {
     }
 
     private User getOneUser(Long id) {
-        return users.stream().
-                filter(a -> a.getId() == id)
+        return users.stream()
+                .filter(a -> a.getId() == id)
                 .findFirst()
                 .orElseThrow(() -> new FilmRotateException(ErrorCode.NOT_FOUND_ID, id));
     }
