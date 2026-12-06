@@ -43,13 +43,7 @@ public class UserTests {
         given(userService.create(any())).willReturn(new CustomResponse("Пользователь создан", 200));
 
         mockMvc.perform(post("/user")
-                        .content("""
-                                {
-                                    "email": "user@example.com",
-                                    "login": "vincent",
-                                    "name": "Винсент Вега",
-                                    "birthday": "1960-01-01"
-                                }""")
+                        .content(userJson("user@example.com", "vincent", "Винсент Вега", "1960-01-01", null))
                         .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk());
     }
@@ -60,12 +54,7 @@ public class UserTests {
         given(userService.create(any())).willReturn(new CustomResponse("Пользователь создан", 200));
 
         mockMvc.perform(post("/user")
-                        .content("""
-                                {
-                                    "email": "user@example.com",
-                                    "login": "vincent",
-                                    "birthday": "1960-01-01"
-                                }""")
+                        .content(userJson("user@example.com", "vincent", null, "1960-01-01", null))
                         .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk());
     }
@@ -94,7 +83,7 @@ public class UserTests {
     @DisplayName("Email без символа @ отклоняется")
     public void createEmailWithoutAt() throws Exception {
         mockMvc.perform(post("/user")
-                        .content(userJson("это-неправильный-эмейл", "vincent", null, "1960-01-01"))
+                        .content(userJson("это-неправильный-эмейл", "vincent", null, "1960-01-01", null))
                         .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.error.email", hasSize(1)));
@@ -104,7 +93,7 @@ public class UserTests {
     @DisplayName("Пустой email отклоняется")
     public void createBlankEmail() throws Exception {
         mockMvc.perform(post("/user")
-                        .content(userJson("", "vincent", null, "1960-01-01"))
+                        .content(userJson("", "vincent", null, "1960-01-01", null))
                         .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.error.email").isNotEmpty());
@@ -114,7 +103,7 @@ public class UserTests {
     @DisplayName("Логин с пробелами отклоняется")
     public void createLoginWithSpaces() throws Exception {
         mockMvc.perform(post("/user")
-                        .content(userJson("user@example.com", "vincent vega", null, "1960-01-01"))
+                        .content(userJson("user@example.com", "vincent vega", null, "1960-01-01", null))
                         .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.error.login", hasSize(1)));
@@ -124,7 +113,7 @@ public class UserTests {
     @DisplayName("Пустой логин отклоняется")
     public void createBlankLogin() throws Exception {
         mockMvc.perform(post("/user")
-                        .content(userJson("user@example.com", "", null, "1960-01-01"))
+                        .content(userJson("user@example.com", "", null, "1960-01-01", null))
                         .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.error.login").isNotEmpty());
@@ -136,7 +125,7 @@ public class UserTests {
         String futureBirthday = LocalDate.now().plusDays(1).format(DATE_FORMAT);
 
         mockMvc.perform(post("/user")
-                        .content(userJson("user@example.com", "vincent", null, futureBirthday))
+                        .content(userJson("user@example.com", "vincent", null, futureBirthday, null))
                         .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.error.birthday", hasSize(1)));
@@ -149,7 +138,7 @@ public class UserTests {
         String today = LocalDate.now().format(DATE_FORMAT);
 
         mockMvc.perform(post("/user")
-                        .content(userJson("user@example.com", "vincent", null, today))
+                        .content(userJson("user@example.com", "vincent", null, today, null))
                         .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk());
     }
@@ -158,7 +147,7 @@ public class UserTests {
     @DisplayName("Некорректный формат даты рождения возвращает 400")
     public void createMalformedBirthday() throws Exception {
         mockMvc.perform(post("/user")
-                        .content(userJson("user@example.com", "vincent", null, "01.01.1960"))
+                        .content(userJson("user@example.com", "vincent", null, "01.01.1960", null))
                         .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isBadRequest());
     }
@@ -169,14 +158,7 @@ public class UserTests {
         given(userService.update(any())).willReturn(new CustomResponse("Пользователь обновлён", 200));
 
         mockMvc.perform(put("/user")
-                        .content("""
-                                {
-                                    "id": 1,
-                                    "email": "new@example.com",
-                                    "login": "jules",
-                                    "name": "Джулс Уиннфилд",
-                                    "birthday": "1962-01-01"
-                                }""")
+                        .content(userJson("new@example.com", "jules", "Джулс Уиннфилд", "1962-01-01", 1L))
                         .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk());
     }
@@ -185,11 +167,7 @@ public class UserTests {
     @DisplayName("PUT /user без id возвращает 400")
     public void updateWithoutId() throws Exception {
         mockMvc.perform(put("/user")
-                        .content("""
-                                {
-                                    "email": "new@example.com",
-                                    "login": "jules"
-                                }""")
+                        .content(userJson("new@example.com", "jules", null, null, null))
                         .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.error.id", hasSize(1)));
@@ -199,7 +177,7 @@ public class UserTests {
     @DisplayName("PUT /user с невалидным email возвращает 400")
     public void updateInvalidEmail() throws Exception {
         mockMvc.perform(put("/user")
-                        .content(userJson("нет-собаки", "jules", null, "1962-01-01").replaceFirst("\\{", "{\"id\":1,"))
+                        .content(userJson("нет-собаки", "jules", null, "1962-01-01", 1L))
                         .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.error.email", hasSize(1)));
@@ -212,14 +190,19 @@ public class UserTests {
                 .andExpect(status().isOk());
     }
 
-    private String userJson(String email, String login, String name, String birthday) {
+    private String userJson(String email, String login, String name, String birthday, Long id) {
         StringBuilder sb = new StringBuilder("{");
-        sb.append("\"email\":\"").append(email).append("\",");
-        sb.append("\"login\":\"").append(login).append("\",");
-        if (name != null) {
-            sb.append("\"name\":\"").append(name).append("\",");
+        if (id != null) {
+            sb.append("\"id\":").append(id).append(",");
         }
-        sb.append("\"birthday\":\"").append(birthday).append("\"");
+        sb.append("\"email\":\"").append(email).append("\",");
+        sb.append("\"login\":\"").append(login).append("\"");
+        if (name != null) {
+            sb.append(",\"name\":\"").append(name).append("\"");
+        }
+        if (birthday != null) {
+            sb.append(",\"birthday\":\"").append(birthday).append("\"");
+        }
         return sb.append("}").toString();
     }
 }
