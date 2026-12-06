@@ -10,7 +10,7 @@ import org.springframework.http.MediaType;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.springframework.test.web.servlet.MockMvc;
 import ru.yandex.practicum.filmorate.controller.FilmController;
-import ru.yandex.practicum.filmorate.dto.CustomResponse;
+import ru.yandex.practicum.filmorate.dto.FilmResponse;
 import ru.yandex.practicum.filmorate.service.FilmService;
 
 import static org.hamcrest.Matchers.hasSize;
@@ -35,7 +35,7 @@ public class FilmTests {
     @Test
     @DisplayName("POST /film с корректными данными возвращает 200")
     public void addValidFilm() throws Exception {
-        given(filmService.add(any())).willReturn(new CustomResponse("Фильм добавлен", 200));
+        given(filmService.add(any())).willReturn(FilmResponse.builder().id(1).build());
 
         mockMvc.perform(post("/films")
                         .content(filmJson("Криминальное чтиво", "История нескольких преступников",
@@ -144,7 +144,7 @@ public class FilmTests {
     @Test
     @DisplayName("PUT /film с корректными данными возвращает 200")
     public void updateValidFilm() throws Exception {
-        given(filmService.update(any())).willReturn(new CustomResponse("Фильм обновлён", 200));
+        given(filmService.update(any())).willReturn(FilmResponse.builder().id(1).build());
 
         mockMvc.perform(put("/films")
                         .content(filmJson("Криминальное чтиво (обновлено)", null, "1994-05-21", 154)

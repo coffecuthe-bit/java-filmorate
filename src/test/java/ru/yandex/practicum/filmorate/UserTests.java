@@ -10,7 +10,7 @@ import org.springframework.http.MediaType;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.springframework.test.web.servlet.MockMvc;
 import ru.yandex.practicum.filmorate.controller.UserController;
-import ru.yandex.practicum.filmorate.dto.CustomResponse;
+import ru.yandex.practicum.filmorate.dto.UserResponse;
 import ru.yandex.practicum.filmorate.service.UserService;
 
 import java.time.LocalDate;
@@ -40,7 +40,7 @@ public class UserTests {
     @Test
     @DisplayName("POST /user с корректными данными возвращает 200")
     public void createValidUser() throws Exception {
-        given(userService.create(any())).willReturn(new CustomResponse("Пользователь создан", 200));
+        given(userService.create(any())).willReturn(UserResponse.builder().id(1L).build());
 
         mockMvc.perform(post("/users")
                         .content(userJson("user@example.com", "vincent", "Винсент Вега", "1960-01-01", null))
@@ -51,7 +51,7 @@ public class UserTests {
     @Test
     @DisplayName("POST /user без имени возвращает 200 — имя необязательно")
     public void createUserWithoutName() throws Exception {
-        given(userService.create(any())).willReturn(new CustomResponse("Пользователь создан", 200));
+        given(userService.create(any())).willReturn(UserResponse.builder().id(1L).build());
 
         mockMvc.perform(post("/users")
                         .content(userJson("user@example.com", "vincent", null, "1960-01-01", null))
@@ -134,7 +134,7 @@ public class UserTests {
     @Test
     @DisplayName("Дата рождения сегодня проходит валидацию")
     public void createBirthdayToday() throws Exception {
-        given(userService.create(any())).willReturn(new CustomResponse("Пользователь создан", 200));
+        given(userService.create(any())).willReturn(UserResponse.builder().id(1L).build());
         String today = LocalDate.now().format(DATE_FORMAT);
 
         mockMvc.perform(post("/users")
@@ -155,7 +155,7 @@ public class UserTests {
     @Test
     @DisplayName("PUT /user с корректными данными возвращает 200")
     public void updateValidUser() throws Exception {
-        given(userService.update(any())).willReturn(new CustomResponse("Пользователь обновлён", 200));
+        given(userService.update(any())).willReturn(UserResponse.builder().id(1L).build());
 
         mockMvc.perform(put("/users")
                         .content(userJson("new@example.com", "jules", "Джулс Уиннфилд", "1962-01-01", 1L))
