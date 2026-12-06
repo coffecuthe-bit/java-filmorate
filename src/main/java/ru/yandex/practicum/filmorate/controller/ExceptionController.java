@@ -12,13 +12,11 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import ru.yandex.practicum.filmorate.dto.CustomResponse;
 import ru.yandex.practicum.filmorate.dto.MalformedErrorResponse;
+import ru.yandex.practicum.filmorate.dto.MalformedErrorsResponse;
 import ru.yandex.practicum.filmorate.exception.FilmRotateException;
 
 import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 @RestControllerAdvice
 @AllArgsConstructor
@@ -27,13 +25,24 @@ public class ExceptionController {
     private final MessageSource ms;
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
-    public ResponseEntity<MalformedErrorResponse> handleValidation(MethodArgumentNotValidException ex) {
-        Map<String, List<String>> errorsMgs = new HashMap<>();
+    public ResponseEntity<MalformedErrorsResponse> handleValidation(MethodArgumentNotValidException ex) {
+        Map<String, List<MalformedErrorResponse>> errors = new LinkedHashMap<>();
+
         for (FieldError fieldError : ex.getBindingResult().getFieldErrors()) {
-            errorsMgs.putIfAbsent(fieldError.getField(), new ArrayList<>());
-            errorsMgs.get(fieldError.getField()).add(fieldError.getDefaultMessage());
+            MalformedErrorResponse error = MalformedErrorResponse.builder()
+                    .code(toCode(fieldError.getCode()))         
+                    .message(fieldError.getDefaultMessage())
+                    .build();
+
+            errors.computeIfAbsent(fieldError.getField(), k -> new ArrayList<>()).add(error);
         }
-        return ResponseEntity.badRequest().body(new MalformedErrorResponse(errorsMgs));
+
+        return ResponseEntity.badRequest().body(new MalformedErrorsResponse(errors));
+    }
+
+    private String toCode(String constraintCode) {
+        return constraintCode == null ? "INVALID"
+                : constraintCode.replaceAll("([a-z])([A-Z])", "$1_$2").toUpperCase(Locale.ROOT);
     }
 
     @ExceptionHandler(FilmRotateException.class)
