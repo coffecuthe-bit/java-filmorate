@@ -38,7 +38,7 @@ public class UserServiceImpl implements UserService {
         GENERATED_ID += 1;
         createdUser.setId(GENERATED_ID);
 
-        log.debug("Create new user {}", createdUser);
+        log.info("Create new user {}", createdUser);
         users.add(createdUser);
         return CustomResponse.builder()
                 .message(HttpStatus.OK.name())
@@ -50,6 +50,7 @@ public class UserServiceImpl implements UserService {
     public CustomResponse update(UserUpdateRequest request) {
         User updatedUser = getOneUser(request.id());
         userMapper.updateUser(request, updatedUser);
+        log.info("Updated user: {}", updatedUser);
         return CustomResponse.builder()
                 .message(HttpStatus.OK.name())
                 .code(200)

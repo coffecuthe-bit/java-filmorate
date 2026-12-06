@@ -33,7 +33,7 @@ public class FilmServiceImpl implements FilmService {
         GENERATED_ID += 1;
         addedFilm.setId(GENERATED_ID);
         allFilms.add(addedFilm);
-        log.debug("added new film \n: {}", addedFilm.toString());
+        log.info("Added new film \n: {}", addedFilm);
         return CustomResponse.builder()
                 .message(HttpStatus.OK.name())
                 .build();
@@ -43,6 +43,7 @@ public class FilmServiceImpl implements FilmService {
     public CustomResponse update(FilmUpdateRequest request) {
         Film film = getOneFilm(request.id());
         filmMapper.updateEntity(request, film);
+        log.info("Updated film: {}", film);
         return CustomResponse.builder()
                 .message(HttpStatus.OK.name())
                 .build();
