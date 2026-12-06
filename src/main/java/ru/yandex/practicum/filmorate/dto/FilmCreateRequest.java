@@ -6,6 +6,8 @@ import lombok.*;
 import ru.yandex.practicum.filmorate.model.Film;
 import ru.yandex.practicum.filmorate.validation.ReleaseDate;
 
+import java.time.LocalDate;
+
 /**
  * DTO for {@link Film}
  */
@@ -18,7 +20,7 @@ public record FilmCreateRequest(
         @Size(message = "{DESCRIPTION_MAX_LIMIT}", max = 200)
         String description,
         @ReleaseDate
-        String releaseDate,
+        LocalDate releaseDate,
         @NotNull(message = "{NOT_NULL}")
         @Positive(message = "{ONLY_POSITIVE_NUMBER}") Integer duration) {
 }

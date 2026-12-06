@@ -27,7 +27,7 @@ public class FilmController {
     }
 
     @PutMapping()
-    private ResponseEntity<CustomResponse> update(@RequestBody FilmUpdateRequest request) {
+    private ResponseEntity<CustomResponse> update(@RequestBody @Valid FilmUpdateRequest request) {
         return ResponseEntity.ok(filmService.update(request));
     }
 
