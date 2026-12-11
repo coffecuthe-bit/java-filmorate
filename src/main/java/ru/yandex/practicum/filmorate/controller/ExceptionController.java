@@ -2,6 +2,7 @@ package ru.yandex.practicum.filmorate.controller;
 
 import com.fasterxml.jackson.databind.exc.InvalidFormatException;
 import lombok.AllArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.MessageSource;
 import org.springframework.context.i18n.LocaleContextHolder;
 import org.springframework.http.ResponseEntity;
@@ -20,6 +21,7 @@ import java.util.*;
 
 @RestControllerAdvice
 @AllArgsConstructor
+@Slf4j
 public class ExceptionController {
 
     private final MessageSource ms;
@@ -36,7 +38,9 @@ public class ExceptionController {
 
             errors.computeIfAbsent(fieldError.getField(), k -> new ArrayList<>()).add(error);
         }
-
+        log.warn("Validate exception: {}", ex.getBindingResult().getFieldErrors().stream()
+                .map(f -> f.getField() + ": " + f.getDefaultMessage())
+                .toList());
         return ResponseEntity.badRequest().body(new MalformedErrorsResponse(errors));
     }
 
@@ -48,6 +52,7 @@ public class ExceptionController {
     @ExceptionHandler(FilmRotateException.class)
     public ResponseEntity<CustomResponse> handleNotFound(FilmRotateException ex) {
         String message = ms.getMessage(ex.getCodeName(), ex.getArgs(), LocaleContextHolder.getLocale());
+        log.warn("FilmRotate warn : {}", ex.getMessage());
         return ResponseEntity.status(404).body(new CustomResponse(message, 404));
     }
 
@@ -60,5 +65,10 @@ public class ExceptionController {
         return ResponseEntity.badRequest().body(new CustomResponse(message, 400));
     }
 
-
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity<CustomResponse> handleException(Exception ex) {
+        log.error("Unknown exception", ex);
+        String message = ms.getMessage("INTERNAL_ERROR", null, LocaleContextHolder.getLocale());
+        return ResponseEntity.status(500).body(new CustomResponse(message, 500));
+    }
 }
