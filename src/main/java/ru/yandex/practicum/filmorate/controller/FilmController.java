@@ -21,12 +21,12 @@ public class FilmController {
 
 
     @PostMapping()
-    private ResponseEntity<FilmResponse> add(@RequestBody @Valid FilmCreateRequest request) {
+    public ResponseEntity<FilmResponse> add(@RequestBody @Valid FilmCreateRequest request) {
         return ResponseEntity.ok(filmService.add(request));
     }
 
     @PutMapping()
-    private ResponseEntity<FilmResponse> update(@RequestBody @Valid FilmUpdateRequest request) {
+    public ResponseEntity<FilmResponse> update(@RequestBody @Valid FilmUpdateRequest request) {
         return ResponseEntity.ok(filmService.update(request));
     }
 
